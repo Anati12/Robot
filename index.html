@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  body { 
+    display:flex; 
+    flex-direction:column; 
+    align-items:center; 
+    font-family:sans-serif; 
+    background:#111; 
+    color:#0ff; 
+  }
+  #container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+  video, canvas { border:1px solid #444; margin:10px; border-radius:10px; }
+</style>
+</head>
+<body>
+ <div id="container">
+    <h4>🤖 Body Movement</h4>
+    <video id="video" width="400" height="300" autoplay muted playsinline></video>
+    <canvas id="canvas" width="400" height="300"></canvas>
+   
+    <!-- Navigation using <a> -->
+    <a href="zface.html" class="button-link">Go to Face reaction Page</a>
+  </div>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.14.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection"></script>
+<script src="zbody.js"></script>
+
+</body>
+</html>

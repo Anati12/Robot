@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Mirror Robot — facial expression mirroring</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body { font-family: system-ui, -apple-system, Roboto, "Segoe UI", sans-serif;
+           display:flex; gap:24px; align-items:center; justify-content:center;
+           min-height:100vh; margin:0; background:#0f172a; color:#e6eef8; }
+
+    .container { display:flex;
+           flex-direction: column;
+            gap:14px; 
+          align-items: center;
+      gap: 10px;
+      margin-top: 20px;}
+    #video { width:360px; height:270px; background:#000; border-radius:8px; box-shadow:0 6px 20px rgba(0,0,0,0.6); }
+    .panel { display:flex; flex-direction:column; gap:12px; align-items:center; }
+    .robot-wrap { width:360px; height:360px; display:flex; align-items:center; justify-content:center; }
+    .status { font-size:14px; color:#9fb1d8; }
+    button { padding:8px 12px; border-radius:8px; border:none; cursor:pointer; background:#2563eb; color:white; }
+    footer { position:fixed; left:12px; bottom:12px; font-size:12px; color:#9fb1d8; }
+    /* Smooth SVG transitions */
+    .eye, .mouth { transition: transform 150ms ease, d 150ms ease, ry 150ms ease, rx 150ms ease; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="panel">
+      <video id="video" autoplay muted playsinline></video>
+      <div class="status">Status: <span id="stat">Loading models…</span></div>
+      <div style="display:flex; gap:8px;">
+        <button id="startBtn">Start</button>
+        <button id="stopBtn" disabled>Stop</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="robot-wrap">
+        <!-- Simple robot SVG: eyes & mouth morph to show expressions -->
+        <svg id="robot" viewBox="0 0 200 200" width="320" height="320" xmlns="http://www.w3.org/2000/svg">
+          <!-- body -->
+          <rect x="10" y="20" rx="18" ry="18" width="180" height="160" fill="#cfe8ff" stroke="#6ca3ff" stroke-width="4"/>
+          <!-- eyes -->
+          <g id="eyes" transform="translate(0,0)">
+            <ellipse class="eye" id="eyeL" cx="65" cy="70" rx="18" ry="12" fill="#012" />
+            <ellipse class="eye" id="eyeR" cx="135" cy="70" rx="18" ry="12" fill="#012" />
+            <!-- pupils -->
+            <circle id="pupilL" cx="65" cy="70" r="5" fill="#fff"/>
+            <circle id="pupilR" cx="135" cy="70" r="5" fill="#fff"/>
+          </g>
+          <!-- mouth -->
+          <path id="mouth" class="mouth" d="M60,120 Q100,130 140,120" stroke="#012" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <!-- antenna -->
+          <line x1="100" y1="8" x2="100" y2="24" stroke="#6ca3ff" stroke-width="4"/>
+          <circle cx="100" cy="8" r="6" fill="#ffb3b3" stroke="#ff7070" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <div class="status">Expression: <strong id="expr">—</strong></div>
+      <div style="font-size:13px; color:#9fb1d8; max-width:320px; text-align:center;">
+ </div>
+     <a href="index.html" class="button-link">Go to body reaction Page</a>
+    </div>
+  </div>
+
+
+  <!-- face-api.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+
+<script src="zface.js"></script>
+</body>
+</html>
